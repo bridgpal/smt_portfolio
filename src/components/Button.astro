@@ -1,26 +1,43 @@
 ---
 interface Props {
-  variant?: 'link' | 'button';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'link' | 'button';
   urlPath?: string;
   text: string;
   newAttributes?: string;
   id?: string;
+  size?: 'sm' | 'md' | 'lg';
 }
 
-const { variant = 'link', urlPath, text, newAttributes, id } = Astro.props;
-const defaultClass =
-  "border border-primaryTeal text-primaryTeal py-2 px-4 rounded-lg inline-block hover:bg-primaryTeal hover:text-white mt-4";
-const finalClass = newAttributes
-  ? `${defaultClass} ${newAttributes}`
-  : defaultClass;
+const { variant = 'primary', urlPath, text, newAttributes = '', id, size = 'md' } = Astro.props;
+
+const sizeClasses = {
+  sm: 'py-2 px-4 text-sm',
+  md: 'py-3 px-6 text-base',
+  lg: 'py-4 px-8 text-lg',
+};
+
+const variantClasses = {
+  primary: 'bg-coral text-obsidian font-medium shadow-brutal hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all duration-200',
+  secondary: 'border-2 border-coral text-coral font-medium hover:bg-coral hover:text-obsidian transition-all duration-200',
+  ghost: 'text-cream/70 hover:text-coral border border-cream/20 hover:border-coral/50 transition-all duration-200',
+  link: 'border-2 border-coral text-coral font-medium hover:bg-coral hover:text-obsidian transition-all duration-200',
+  button: 'bg-coral text-obsidian font-medium shadow-brutal hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all duration-200',
+};
+
+const baseClass = `inline-flex items-center justify-center ${sizeClasses[size]} ${variantClasses[variant]} ${newAttributes}`;
 ---
 
-{variant === 'link' ? (
-  <a href={urlPath} class={finalClass}>
-    {text}
-  </a>
-) : (
-  <button id={id} class={finalClass}>
-    {text}
+{variant === 'button' ? (
+  <button id={id} class={baseClass}>
+    <span class="relative z-10">{text}</span>
   </button>
+) : (
+  <a href={urlPath} class={baseClass}>
+    <span class="relative z-10">{text}</span>
+    {variant === 'primary' && (
+      <svg class="ml-2 w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    )}
+  </a>
 )}
