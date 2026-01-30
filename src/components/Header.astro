@@ -1,30 +1,49 @@
 ---
 import HeaderLink from "./Links.astro";
-import { Image } from "astro:assets";
-import logo from "../assets/images/logo.svg";
 ---
 
-<header class="sticky top-0 bg-primaryGray shadow-md py-4 mb-8 z-50">
-  <div class="container mx-auto flex justify-between items-center">
-    <a href="/" class="my-2 ml-2 hidden sm:block">
-      <Image src={logo} alt="Site Logo" />
+<header class="sticky top-0 bg-obsidian/90 backdrop-blur-md py-5 mb-8 z-50 border-b border-cream/5">
+  <div class="container mx-auto px-6 flex justify-between items-center">
+    <!-- Logo -->
+    <a href="/" class="group flex items-center gap-3">
+      <div class="relative">
+        <div class="w-10 h-10 border-2 border-coral flex items-center justify-center transition-all duration-300 group-hover:bg-coral group-hover:shadow-brutal-sm">
+          <span class="font-display font-bold text-coral group-hover:text-obsidian transition-colors duration-300 text-lg">S</span>
+        </div>
+      </div>
+      <span class="font-display font-semibold text-cream hidden sm:block tracking-tight">Sean Mc Ternan</span>
     </a>
-    <nav
-      class="flex justify-center items-center w-full text-primaryWhite uppercase"
-    >
-      <div
-        class="internal-links flex space-x-4 sm:space-x-8 lg:space-x-16 text-xs sm:text-sm md:text-base"
-      >
-        <HeaderLink href="/" class="hover:text-primaryTeal">Home</HeaderLink>
-        <HeaderLink href="/projects" class="hover:text-primaryTeal"
-          >Projects</HeaderLink
+
+    <!-- Navigation -->
+    <nav class="flex items-center">
+      <div class="flex space-x-1 sm:space-x-2">
+        <HeaderLink
+          href="/"
+          class="px-3 py-2 text-sm font-medium text-cream/70 hover:text-coral transition-colors duration-200 relative group"
         >
-        <HeaderLink href="/about" class="hover:text-primaryTeal"
-          >About</HeaderLink
+          <span class="relative z-10">Home</span>
+          <span class="absolute inset-0 bg-coral/0 group-hover:bg-coral/10 transition-colors duration-200"></span>
+        </HeaderLink>
+        <HeaderLink
+          href="/projects"
+          class="px-3 py-2 text-sm font-medium text-cream/70 hover:text-coral transition-colors duration-200 relative group"
         >
-        <HeaderLink href="/contact" class="hover:text-primaryTeal"
-          >Contact</HeaderLink
+          <span class="relative z-10">Projects</span>
+          <span class="absolute inset-0 bg-coral/0 group-hover:bg-coral/10 transition-colors duration-200"></span>
+        </HeaderLink>
+        <HeaderLink
+          href="/about"
+          class="px-3 py-2 text-sm font-medium text-cream/70 hover:text-coral transition-colors duration-200 relative group"
         >
+          <span class="relative z-10">About</span>
+          <span class="absolute inset-0 bg-coral/0 group-hover:bg-coral/10 transition-colors duration-200"></span>
+        </HeaderLink>
+        <HeaderLink
+          href="/contact"
+          class="px-3 py-2 sm:px-4 text-sm font-medium bg-coral text-obsidian hover:bg-terracotta transition-all duration-200 shadow-brutal-sm hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5"
+        >
+          Contact
+        </HeaderLink>
       </div>
     </nav>
   </div>
